@@ -1,1 +1,7 @@
-{"version":"1.3.40","url":"https://github.com/mazenmetrodash/metrodash-engine/releases/download/v1.3.40/MetroDashEngine-1.3.40.apk","url_test":"https://github.com/mazenmetrodash/metrodash-engine/releases/download/v1.3.32/MetroDashEngine-1.3.32-test.apk","url_test2":"https://github.com/mazenmetrodash/metrodash-engine/releases/download/v1.3.24/MetroDashEngine-1.3.24-test2.apk","notes":"1.3.40"}
+{
+  "version": "1.3.43",
+  "url": "https://github.com/mazenmetrodash/metrodash-engine/releases/download/v1.3.43/MetroDashEngine-1.3.43.apk",
+  "url_test": "https://github.com/mazenmetrodash/metrodash-engine/releases/download/v1.3.32/MetroDashEngine-1.3.32-test.apk",
+  "url_test2": "https://github.com/mazenmetrodash/metrodash-engine/releases/download/v1.3.24/MetroDashEngine-1.3.24-test2.apk",
+  "notes": "بيئة جديدة: محطة واحدة بكل المستويات، سبع شخصيات جديدة بستايل كيني، كروت الشخصيات وصور الصندوق اتغيروا، تصليح الليزر، وكود النجوم."
+}
