@@ -7,17 +7,13 @@
       "price": 6000,
       "items": [{ "k": "stars", "n": 100 }],
       "title_ar": "100 نجمة",
-      "title_en": "100 stars",
-      "starts": 1798311000,
-      "ends": 1798570200
+      "title_en": "100 stars"
     },
     {
       "id": "starsale_line",
       "kind": "banner",
-      "text_ar": "عرض النجوم: 100 نجمة بـ6000 كوين — لمدة 3 أيام",
-      "text_en": "Star sale: 100 stars for 6,000 coins - 3 days only",
-      "starts": 1798311000,
-      "ends": 1798570200
+      "text_ar": "عرض النجوم: 100 نجمة بـ6000 كوين",
+      "text_en": "Star sale: 100 stars for 6,000 coins"
     }
   ]
 }
