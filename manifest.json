@@ -1,7 +1,7 @@
 {
-  "version": "1.3.45",
-  "url": "https://github.com/mazenmetrodash/metrodash-engine/releases/download/v1.3.45/MetroDashEngine-1.3.45.apk",
+  "version": "1.3.46",
+  "url": "https://github.com/mazenmetrodash/metrodash-engine/releases/download/v1.3.46/MetroDashEngine-1.3.46.apk",
   "url_test": "https://github.com/mazenmetrodash/metrodash-engine/releases/download/v1.3.32/MetroDashEngine-1.3.32-test.apk",
   "url_test2": "https://github.com/mazenmetrodash/metrodash-engine/releases/download/v1.3.24/MetroDashEngine-1.3.24-test2.apk",
-  "notes": "تعديلات مازن: سرعة الجري بسقف للخطوات، حركة وسط أخف، نفس الطول للسبعة، وألوان كيني الأصلية. وتصليح تكستشرز المحطة."
+  "notes": "ألوان الشخصيات أوضح، إصلاح لاج الزحلقة، إصلاح وقفة أول ضربة، جيم أوفر لما وقت المهمة يخلص، اللمس مش بيعدي من الشاشات للعب، وكوينز التنين اتشالت من الهوا."
 }
