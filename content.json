@@ -17,8 +17,10 @@
       "id": "shop_kill_rewards",
       "image": "https://raw.githubusercontent.com/mazenmetrodash/metrodash-engine/main/media/shop_kill_rewards.png",
       "place": "shop_top",
+      "w": 0.62,
+      "h": 0.11,
       "on": true,
-      "closable": true
+      "closable": false
     }
   ],
   "killrewards": [
