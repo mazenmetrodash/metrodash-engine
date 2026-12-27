@@ -1,7 +1,7 @@
 {
-  "version": "1.3.53",
-  "url": "https://github.com/mazenmetrodash/metrodash-engine/releases/download/v1.3.53/MetroDashEngine-1.3.53.apk",
+  "version": "1.3.54",
+  "url": "https://github.com/mazenmetrodash/metrodash-engine/releases/download/v1.3.54/MetroDashEngine-1.3.54.apk",
   "url_test": "https://github.com/mazenmetrodash/metrodash-engine/releases/download/v1.3.32/MetroDashEngine-1.3.32-test.apk",
   "url_test2": "https://github.com/mazenmetrodash/metrodash-engine/releases/download/v1.3.24/MetroDashEngine-1.3.24-test2.apk",
-  "notes": "حدث قتل الوحوش: بوب-أب وبانر في المتجر، ونجوم على 100 و200 و300 وحش."
+  "notes": "البانر بقى ظاهر في المتجر، والإعلان بيظهر مرة واحدة كل ما تفتح اللعبة."
 }
