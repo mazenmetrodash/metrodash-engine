@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "popups": [
+    {
+      "id": "hoosh_stars_2026_12",
+      "media": "image",
+      "url": "https://raw.githubusercontent.com/mazenmetrodash/metrodash-engine/main/media/hoosh_stars_popup.png",
+      "on": true,
+      "once": false,
+      "priority": 5,
+      "starts": 0,
+      "ends": 1798646659
+    }
+  ],
+  "banners": [
+    {
+      "id": "shop_kill_rewards",
+      "image": "https://raw.githubusercontent.com/mazenmetrodash/metrodash-engine/main/media/shop_kill_rewards.png",
+      "place": "shop_top",
+      "on": true,
+      "closable": true
+    }
+  ],
+  "killrewards": [
+    {"id": "kr_100", "at": 100, "stars": 50},
+    {"id": "kr_200", "at": 200, "stars": 100},
+    {"id": "kr_300", "at": 300, "stars": 200}
+  ],
+  "grants": []
+}
