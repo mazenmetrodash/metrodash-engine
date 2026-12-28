@@ -12,11 +12,5 @@
     "h": 0.10,
     "y": 0.685,
     "ends": "2027-01-04T17:13:00+02:00"
-  },
-  "patch": {
-    "base": "1.3.59",
-    "url": "https://github.com/mazenmetrodash/metrodash-engine/releases/download/patch-1.3.60b/patch-1.3.60b.pck",
-    "sha256": "698ee481b41b812f1394446c26a9b774827248ecdc49a0245566d6cb8db53656",
-    "size": 539944
   }
 }
