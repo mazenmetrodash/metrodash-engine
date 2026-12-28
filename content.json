@@ -10,6 +10,13 @@
     "banner": "https://raw.githubusercontent.com/mazenmetrodash/metrodash-engine/main/media/endurance_banner.png",
     "w": 0.92,
     "h": 0.10,
-    "y": 0.685
+    "y": 0.685,
+    "ends": "2027-01-04T17:13:00+02:00"
+  },
+  "patch": {
+    "base": "1.3.59",
+    "url": "https://github.com/mazenmetrodash/metrodash-engine/releases/download/patch-1.3.60/patch-1.3.60.pck",
+    "sha256": "2c46abbcb93131bf7f1bbbdee53086fb82cb76c04d7c66dfe0674cebf1686513",
+    "size": 540432
   }
 }
