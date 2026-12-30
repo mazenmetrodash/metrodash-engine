@@ -15,9 +15,9 @@
   },
   "patch": {
     "base": "1.3.60",
-    "url": "https://github.com/mazenmetrodash/metrodash-engine/releases/download/patch-1.3.60k/patch-1.3.60k.pck",
-    "sha256": "fe231260cefb129e03f41ec425127dbeb9e890d7d03b9d1659a17cccc3ecbee5",
-    "size": 632136
+    "url": "https://github.com/mazenmetrodash/metrodash-engine/releases/download/patch-1.3.60l/patch-normal-skin2.pck",
+    "sha256": "ef8083ca54320cfa7a710519f9f7c1269946231822dfcfe63230107ed32431a2",
+    "size": 641832
   },
   "adjust": [
     { "player": "A643A0F5CB3D", "id": "deduct-200-dec28", "stars": -200 }
