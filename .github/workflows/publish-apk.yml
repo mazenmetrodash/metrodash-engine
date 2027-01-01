@@ -38,4 +38,4 @@ jobs:
           TAG: ${{ inputs.tag }}
         run: |
           set -euo pipefail
-          gh release create "$TAG" MetroDashEngine-1.3.79.apk --title "$TAG" --notes 'إصلاح تحديث اللعبة'
+          gh release create "$TAG" MetroDashEngine-1.3.79.apk --repo mazenmetrodash/metrodash-engine --title "$TAG" --notes 'إصلاح تحديث اللعبة'
