@@ -1,7 +1,9 @@
 {
   "version": "1.3.79",
   "versionCode": 79,
-  "url": "https://github.com/mazenmetrodash/metrodash-engine/releases/download/v1.3.79/MetroDashEngine-1.3.79.apk",
+  "url": "https://github.com/mazenmetrodash/metrodash-engine/releases/download/v1.3.79b/MetroDashEngine-1.3.79b.apk",
+  "sha256": "7bdb1d1c271249e5eb39fc20cd8872b757c1ce3e5f71cf707245df7dcbc7c064",
+  "size": 84031155,
   "url_test": "https://github.com/mazenmetrodash/metrodash-engine/releases/download/v1.3.32/MetroDashEngine-1.3.32-test.apk",
   "url_test2": "https://github.com/mazenmetrodash/metrodash-engine/releases/download/v1.3.24/MetroDashEngine-1.3.24-test2.apk",
   "notes": "إصلاح تحديث اللعبة"
