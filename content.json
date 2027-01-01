@@ -27,10 +27,10 @@
     "ends": "2027-01-04T17:13:00+02:00"
   },
   "patch": {
-    "url": "https://github.com/mazenmetrodash/metrodash-engine/releases/download/patch-1.3.78/patch-1.3.78.pck",
-    "sha256": "18cb44a4f4db32cc5f3baa44fcb0114a0b865688fd712b0cddf49cc328d46eee",
-    "size": 15101884,
-    "base": "1.3.60"
+    "url": "https://github.com/mazenmetrodash/metrodash-engine/releases/download/patch-1.3.79p1/patch_nomaya.pck",
+    "sha256": "c7e94fd6b3fe6c0468f01221328fbc67957175d6dc8ccd89a6a93fae0c81c35d",
+    "size": 23156,
+    "base": "1.3.79"
   },
   "adjust": [
     {
