@@ -1,0 +1,108 @@
+name: Assemble and publish MetroDashEngine v1.3.79b
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+      - name: Assemble and verify the APK
+        env:
+          EXPECTED_SIZE: "84031155"
+          EXPECTED_SHA256: "7bdb1d1c271249e5eb39fc20cd8872b757c1ce3e5f71cf707245df7dcbc7c064"
+        run: |
+          set -euo pipefail
+          cat ci-parts/part01 ci-parts/part02 ci-parts/part03 ci-parts/part04 ci-parts/part05 > MetroDashEngine-1.3.79b.apk
+          actual_size="$(wc -c < MetroDashEngine-1.3.79b.apk | tr -d '[:space:]')"
+          test "$actual_size" = "$EXPECTED_SIZE"
+          printf '%s  %s\n' "$EXPECTED_SHA256" MetroDashEngine-1.3.79b.apk | sha256sum --check -
+      - name: Create the v1.3.79b release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view v1.3.79b --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo 'Refusing to replace an existing v1.3.79b release.' >&2
+            exit 1
+          fi
+          gh release create v1.3.79b MetroDashEngine-1.3.79b.apk --repo "$GITHUB_REPOSITORY" --title v1.3.79b --notes 'إصلاح تحديث اللعبة'
+      - name: Update only the normal-build manifest fields
+        env:
+          APK_SHA256: "7bdb1d1c271249e5eb39fc20cd8872b757c1ce3e5f71cf707245df7dcbc7c064"
+          APK_SIZE: "84031155"
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          from pathlib import Path
+
+          path = Path("manifest.json")
+          raw = path.read_bytes()
+          original = json.loads(raw)
+          protected = ("version", "versionCode", "notes", "url_test", "url_test2")
+
+          def field_line(blob, key):
+              pattern = rb'(?m)^[ \t]*"' + re.escape(key.encode("ascii")) + rb'"[ \t]*:[^\r\n]*(?:\r?\n|$)'
+              matches = list(re.finditer(pattern, blob))
+              if len(matches) != 1:
+                  raise SystemExit(f"Expected exactly one {key} field line, got {len(matches)}")
+              return matches[0].group(0)
+
+          before = {key: field_line(raw, key) for key in protected}
+          apk_url = "https://github.com/mazenmetrodash/metrodash-engine/releases/download/v1.3.79b/MetroDashEngine-1.3.79b.apk"
+          sha256 = os.environ["APK_SHA256"]
+          size = int(os.environ["APK_SIZE"])
+
+          def replace_string_field(blob, key, value):
+              encoded = json.dumps(value, ensure_ascii=False).encode("utf-8")
+              pattern = re.compile(rb'(?m)^([ \t]*"' + re.escape(key.encode("ascii")) + rb'"[ \t]*:[ \t]*)"(?:[^"\\]|\\.)*"([ \t]*,?)(\r?\n|$)')
+              result, count = pattern.subn(lambda m: m.group(1) + encoded + m.group(2) + m.group(3), blob)
+              if count != 1:
+                  raise SystemExit(f"Expected exactly one {key} field to replace, got {count}")
+              return result
+
+          def replace_number_field(blob, key, value):
+              pattern = re.compile(rb'(?m)^([ \t]*"' + re.escape(key.encode("ascii")) + rb'"[ \t]*:[ \t]*)-?[0-9]+([ \t]*,?)(\r?\n|$)')
+              result, count = pattern.subn(lambda m: m.group(1) + str(value).encode("ascii") + m.group(2) + m.group(3), blob)
+              if count != 1:
+                  raise SystemExit(f"Expected exactly one {key} field to replace, got {count}")
+              return result
+
+          updated = replace_string_field(raw, "url", apk_url)
+          # Keep the existing file text intact. Add sha256 and size immediately after url when absent.
+          parsed_after_url = json.loads(updated)
+          additions = []
+          if "sha256" not in parsed_after_url:
+              additions.append(b'  "sha256": ' + json.dumps(sha256).encode("ascii") + b",\n")
+          if "size" not in parsed_after_url:
+              additions.append(b'  "size": ' + str(size).encode("ascii") + b",\n")
+          if additions:
+              url_pattern = re.compile(rb'(?m)^[ \t]*"url"[ \t]*:[^\r\n]*(?:\r?\n|$)')
+              match = url_pattern.search(updated)
+              if match is None:
+                  raise SystemExit("Could not locate url field for inserting normal-build metadata")
+              updated = updated[:match.end()] + b"".join(additions) + updated[match.end():]
+          else:
+              updated = replace_string_field(updated, "sha256", sha256)
+              updated = replace_number_field(updated, "size", size)
+
+          result = json.loads(updated)
+          if result.get("url") != apk_url or result.get("sha256") != sha256 or result.get("size") != size:
+              raise SystemExit("Manifest values do not match the verified APK")
+          for key, line in before.items():
+              if field_line(updated, key) != line:
+                  raise SystemExit(f"Protected field changed: {key}")
+          path.write_bytes(updated)
+          PY
+          git diff --check
+          git diff -- manifest.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add manifest.json
+          git commit -m 'Update manifest for v1.3.79b'
+          git push
